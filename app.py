@@ -10,10 +10,15 @@ import pandas as pd
 # 1. Load configuration and API Key
 load_dotenv()
 api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        api_key = None
 
 client = OpenAI(
     base_url="https://api.groq.com/openai/v1",
-    api_key=api_key
+    api_key=api_key or "missing"
 )
 
 # ---------- Analysis + result rendering helpers ----------
